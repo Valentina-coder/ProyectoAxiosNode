@@ -1,57 +1,57 @@
 import { Button, Form, Input, InputNumber } from "antd";
 import React from "react";
 
-const layout = {
-  labelCol: { span: 8 },
-  wrapperCol: { span: 16 },
-};
-
-const validateMessages = {
-  required: '${label} is required!',
-  types: {
-    email: '${label} is not a valid email!',
-    number: '${label} is not a valid number!',
-  },
-  number: {
-    range: '${label} must be between ${min} and ${max}',
-  },
-};
-
-const onFinish = (values: any) => {
-  console.log(values);
-};
+const layout = { labelCol: { span: 8 }, wrapperCol: { span: 16 } };
 
 const FormAgregar: React.FC = () => {
-    return (
-        <Form
-            {...layout}
-            name="nest-messages"
-            onFinish={onFinish}
-            style={{ maxWidth: 600 }}
-            validateMessages={validateMessages}
-        >
-            <Form.Item name={['user', 'name']} label="Name" rules={[{ required: true }]}>
-                <Input />
-            </Form.Item>
-            <Form.Item name={['user', 'email']} label="Email" rules={[{ type: 'email' }]}>
-                <Input />
-            </Form.Item>
-            <Form.Item name={['user', 'age']} label="Age" rules={[{ type: 'number', min: 0, max: 99 }]}>
-                <InputNumber />
-            </Form.Item>
-            <Form.Item name={['user', 'website']} label="Website">
-                <Input />
-            </Form.Item>
-            <Form.Item name={['user', 'introduction']} label="Introduction">
-                <Input.TextArea />
-            </Form.Item>
-            <Form.Item label={null}>
-                <Button type="primary" htmlType="submit">
-                    Submit
-                </Button>
-            </Form.Item>
-        </Form>
-    )
-}
+  const onFinish = (values: any) => {
+    console.log("Producto agregado:", values);
+  };
+
+  return (
+    <Form
+      {...layout}
+      name="form-agregar"
+      onFinish={onFinish}
+      layout="vertical"
+      style={{ marginTop: 20 }}
+    >
+      <Form.Item
+        name={["producto", "nombre"]}
+        label="Nombre del Producto"
+        rules={[{ required: true, message: "Ingrese el nombre del producto" }]}
+      >
+        <Input placeholder="Ej: Monitor LED 24”" />
+      </Form.Item>
+
+      <Form.Item
+        name={["producto", "precio"]}
+        label="Precio"
+        rules={[{ required: true, message: "Ingrese el precio del producto" }]}
+      >
+        <InputNumber
+          style={{ width: "100%" }}
+          prefix="$"
+          min={0}
+          placeholder="Ej: 49990"
+        />
+      </Form.Item>
+
+      <Form.Item
+        name={["producto", "stock"]}
+        label="Stock disponible"
+        rules={[{ required: true, message: "Ingrese la cantidad en stock" }]}
+      >
+        <InputNumber style={{ width: "100%" }} min={0} />
+      </Form.Item>
+
+      <Form.Item>
+        <Button type="primary" htmlType="submit" block>
+          Agregar Producto
+        </Button>
+      </Form.Item>
+    </Form>
+  );
+};
 
 export default FormAgregar;

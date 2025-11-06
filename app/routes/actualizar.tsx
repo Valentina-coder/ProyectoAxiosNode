@@ -1,13 +1,5 @@
-import ActualizarLayout from "components/layouts/ActualizarLayout";
-import type { Route } from "./+types/home";
+import ActualizarLayout from "../../components/layouts/ActualizarLayout";
 
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Experiencia" },
-    { name: "description", content: "Welcome to React Router!" },
-  ];
-}
-
-export default function Home() {
-  return <ActualizarLayout />
+export default function Actualizar() {
+  return <ActualizarLayout />;
 }

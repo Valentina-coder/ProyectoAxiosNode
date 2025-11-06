@@ -1,45 +1,39 @@
 import React from "react";
-import { Table } from "antd";
-
+import { Table, Tag, Card } from "antd";
 
 const dataSource = [
-  {
-    key: '1',
-    name: 'Mike',
-    age: 32,
-    address: '10 Downing Street',
-  },
-  {
-    key: '2',
-    name: 'John',
-    age: 42,
-    address: '10 Downing Street',
-  },
+  { key: "1", name: "Monitor", price: 49990, stock: 12 },
+  { key: "2", name: "Teclado", price: 19990, stock: 30 },
 ];
-
-//Especificar dataSource como un array de data.
 
 const columns = [
   {
-    title: 'Name',
-    dataIndex: 'name',
-    key: 'name',
+    title: "Nombre",
+    dataIndex: "name",
+    key: "name",
   },
   {
-    title: 'Age',
-    dataIndex: 'age',
-    key: 'age',
+    title: "Precio",
+    dataIndex: "price",
+    key: "price",
+    render: (value: number) => `$${value.toLocaleString()}`,
   },
   {
-    title: 'Address',
-    dataIndex: 'address',
-    key: 'address',
+    title: "Stock",
+    dataIndex: "stock",
+    key: "stock",
+    render: (value: number) => (
+      <Tag color={value > 10 ? "green" : "volcano"}>{value}</Tag>
+    ),
   },
 ];
 
-
 const TablaProductos: React.FC = () => {
-    return <Table dataSource={dataSource} columns={columns} />;
-}
+  return (
+    <Card style={{ boxShadow: "0 4px 10px rgba(0,0,0,0.1)" }} bordered={false}>
+      <Table dataSource={dataSource} columns={columns} pagination={false} />
+    </Card>
+  );
+};
 
 export default TablaProductos;

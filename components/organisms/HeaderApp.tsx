@@ -1,49 +1,43 @@
-import React, {useState} from "react";
+import React from "react";
 import { Menu } from "antd";
-import type { MenuProps } from 'antd';
-
-const items: MenuProps['items'] = [
-  {
-    label: (
-        <a href="/">
-            Ver Productos
-        </a>),
-    key: 'ver',
-  },
-  {
-    label: (
-        <a href="/agregar">
-            Agregar Productos
-        </a>),
-    key: 'add',
-  },
-  {
-    label: (
-        <a href="/actualizar">
-            Editar Productos
-        </a>),
-    key: 'actualizar',
-  },
-  {
-    label: (
-      <a href="https://ant.design" target="_blank" rel="noopener noreferrer">
-        Navigation Four - Link
-      </a>
-    ),
-    key: 'alipay',
-  },
-];
+import { useLocation, useNavigate } from "react-router";
+import type { MenuProps } from "antd";
 
 const HeaderApp: React.FC = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
 
-    const [current, setCurrent] = useState('ver');
+  const currentPath = location.pathname === "/" ? "ver" : location.pathname.replace("/", "");
 
-    const onClick: MenuProps['onClick'] = e => {
-    console.log('click ', e);
-    setCurrent(e.key);
-    };
+  const items: MenuProps["items"] = [
+    {
+      label: "Ver Productos",
+      key: "ver",
+    },
+    {
+      label: "Agregar Productos",
+      key: "agregar",
+    },
+    {
+      label: "Actualizar Productos",
+      key: "actualizar",
+    },
+  ];
 
-    return <Menu onClick={onClick} selectedKeys={[current]} mode="horizontal" items={items} />;
-}
+  const onClick: MenuProps["onClick"] = (e) => {
+    if (e.key === "ver") navigate("/");
+    else navigate(`/${e.key}`);
+  };
+
+  return (
+    <Menu
+      onClick={onClick}
+      selectedKeys={[currentPath]}
+      mode="horizontal"
+      theme="light"
+      items={items}
+    />
+  );
+};
 
 export default HeaderApp;
